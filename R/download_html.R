@@ -9,6 +9,7 @@ download_html <- function(url) {
   response <- httr::RETRY(
     "GET", url,
     httr::config(ssl_verifypeer = 0L),
+    httr::timeout(30),
     times = 3, pause_base = 2, quiet = TRUE
   )
   httr::stop_for_status(response)
