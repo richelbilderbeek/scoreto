@@ -2,7 +2,7 @@
 % Please edit documentation in R/get_naiss_html.R
 \name{get_naiss_html}
 \alias{get_naiss_html}
-\title{Get the HTML of the NAISS courses page}
+\title{Get the HTML of the NAISS courses page.}
 \usage{
 get_naiss_html()
 }
@@ -10,5 +10,8 @@ get_naiss_html()
 the HTML as text
 }
 \description{
-Get the HTML of the NAISS courses page
+Only the NAISS courses pages has a specialized
+HTML download function, as it seems more finicky
+(i.e. prone to fail on the first try)
+than the other course provider websites
 }
