@@ -7,5 +7,5 @@ get_enccs_html <- function() {
   # Cannot use the pretty rendered source at
   # https://docs.enccs.uu.se/courses_workshops/courses_workshops/
   # because it cannot be read
-  readr::read_lines(scoreto::get_enccs_courses_url())
+  scoreto::download_html(scoreto::get_enccs_courses_url())
 }

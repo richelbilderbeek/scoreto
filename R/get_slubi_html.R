@@ -4,5 +4,5 @@
 #' @return HTML text
 #' @export
 get_slubi_html <- function() {
-  readr::read_lines(scoreto::get_slubi_courses_url())
+  scoreto::download_html(scoreto::get_slubi_courses_url())
 }

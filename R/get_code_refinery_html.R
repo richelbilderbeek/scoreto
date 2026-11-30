@@ -5,5 +5,5 @@
 #' @return HTML text
 #' @export
 get_code_refinery_html <- function() {
-  readr::read_lines(scoreto::get_code_refinery_courses_url())
+  scoreto::download_html(scoreto::get_code_refinery_courses_url())
 }
