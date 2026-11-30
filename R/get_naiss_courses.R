@@ -5,7 +5,7 @@
 #' \link{is_correctly_formatted_courses_table}
 #' @export
 get_naiss_courses <- function(
-  html_text = scoreto::get_provider_courses_url("NAISS")
+  html_text = scoreto::get_naiss_html()
 ) {
 
   website <- rvest::read_html(paste(html_text, collapse = "\n"))
