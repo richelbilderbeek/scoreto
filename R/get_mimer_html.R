@@ -4,5 +4,5 @@
 #' @return HTML text
 #' @export
 get_mimer_html <- function() {
-  readr::read_lines(scoreto::get_mimer_courses_url())
+  scoreto::download_html(scoreto::get_mimer_courses_url())
 }

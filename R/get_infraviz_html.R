@@ -4,5 +4,5 @@
 #' @return HTML text
 #' @export
 get_infraviz_html <- function() {
-  readr::read_lines(scoreto::get_infraviz_courses_url())
+  scoreto::download_html(scoreto::get_infraviz_courses_url())
 }

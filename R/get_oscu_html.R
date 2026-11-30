@@ -4,5 +4,5 @@
 #' @return HTML text
 #' @export
 get_oscu_html <- function() {
-  readr::read_lines(scoreto::get_oscu_events_url())
+  scoreto::download_html(scoreto::get_oscu_events_url())
 }

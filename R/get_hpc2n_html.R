@@ -2,5 +2,5 @@
 #' @return HTML text
 #' @export
 get_hpc2n_html <- function() {
-  readr::read_lines(scoreto::get_hpc2n_courses_url())
+  scoreto::download_html(scoreto::get_hpc2n_courses_url())
 }
