@@ -7,8 +7,7 @@ test_that("use on current online websites", {
     expect_true(all(t$date_to >= lubridate::today()))
 
     # All course URLs must exist
-    course_url_is_valid <- RCurl::url.exists(t$course_url)
-    invalid_urls <- names(course_url_is_valid[course_url_is_valid == FALSE])
-    expect_equal(0, length(invalid_urls))
+    invalid_urls <- t$course_url[!are_valid_links(t$course_url)]
+    expect_equal(0, length(invalid_urls), info = paste(invalid_urls, collapse = "\n"))
   }
 })

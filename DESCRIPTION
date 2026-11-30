@@ -30,6 +30,5 @@ Imports:
     tidyr
 Suggests:
     beautier,
-    RCurl,
     testthat
 Config/roxygen2/version: 8.1.0
