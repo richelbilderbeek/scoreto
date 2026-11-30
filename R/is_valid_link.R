@@ -10,7 +10,10 @@
 is_valid_link <- function(url) {
   Sys.sleep(0.1)
   tryCatch({
-    x <- httr::GET(url, httr::config(ssl_verifypeer = 0L))
+    x <- httr::RETRY(
+      "GET", url, httr::config(ssl_verifypeer = 0L),
+      times = 3, pause_base = 2, terminate_on = 404, quiet = TRUE
+    )
     x$status_code != 404
   },
   error = function(e) {
