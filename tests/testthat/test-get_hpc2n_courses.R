@@ -1,7 +1,7 @@
 test_that("use on today's data", {
   t <- get_hpc2n_courses()
   expect_silent(check_courses_table(t))
-  expect_true(all(as.logical(RCurl::url.exists(t$course_url))))
+  expect_true(all(are_valid_links(t$course_url)))
   get_provider_courses_url("HPC2N")
 })
 
