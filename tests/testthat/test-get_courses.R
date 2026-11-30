@@ -8,6 +8,9 @@ test_that("use on current online websites", {
 
     # All course URLs must exist
     invalid_urls <- t$course_url[!are_valid_links(t$course_url)]
-    expect_equal(0, length(invalid_urls), info = paste(invalid_urls, collapse = "\n"))
+    expect_equal(
+      0, length(invalid_urls),
+      info = paste(invalid_urls, collapse = "\n")
+    )
   }
 })
