@@ -1,4 +1,8 @@
 #' Get the Code Refinery courses
+#'
+#' The Code Refinery courses are listed in the 'CodeRefinery' section
+#' of the NAISS upcoming courses page.
+#' Rows without a concrete date (e.g. 'Spring 2027') are skipped.
 #' @param html_text HTML text to parse, as can be obtained by
 #' \link{get_code_refinery_html} or \link{get_test_code_refinery_html}
 #' @return a table with all Code Refinery courses.
@@ -6,53 +10,56 @@
 get_code_refinery_courses <- function(
   html_text = scoreto::get_code_refinery_html()
 ) {
-
-  all_lines <- html_text
-
-  from_index <- stringr::str_which(
-    all_lines,
-    "<h2 id=\"upcoming-coderefinery-workshops\">Upcoming CodeRefinery workshops</h2>" # nolint
-  ) + 1
-  testthat::expect_equal(1, length(from_index))
-
-  to_index <- stringr::str_which(
-    all_lines,
-    paste0(
-      "<h2 id=\"(recent|previous)-workshops-and-events\">",
-      "(Previous|Recent) workshops and events</h2>"
+  website <- rvest::read_html(paste(html_text, collapse = "\n"))
+  table <- website |>
+    rvest::html_element(
+      xpath = "//h2[@id='coderefinery']/following-sibling::table[1]"
     )
-  ) - 1
-  testthat::expect_equal(1, length(to_index))
+  testthat::expect_false(inherits(table, "xml_missing"))
 
-  section_lines <- all_lines[from_index:to_index]
-  lines <- stringr::str_subset(section_lines, "<li>.*</li>")
+  t <- table |> rvest::html_table()
+  testthat::expect_true(
+    all(names(t) == c("Date", "Workshop", "Location", "Info"))
+  )
 
-  if (length(lines) == 0) {
+  row_texts <- as.character(
+    table |> rvest::html_element("tbody") |> rvest::html_elements("tr")
+  )
+  course_urls <- stringr::str_match(row_texts, "a href=\"([^\"]+)")[, 2]
+  testthat::expect_equal(nrow(t), length(course_urls))
+
+  # Only keep the rows with a concrete date, i.e. with a month name
+  month_names <- paste(month.name, collapse = "|")
+  has_date <- stringr::str_detect(t$Date, month_names)
+  t <- t[has_date, ]
+  course_urls <- course_urls[has_date]
+
+  if (nrow(t) == 0) {
     empty_tibble <- scoreto::create_test_courses_table()[c(), ]
     return(empty_tibble)
   }
 
-  english_ranges <- scoreto::extract_english_ranges(lines)
-  english_from_dates <- scoreto::extract_english_from_dates(english_ranges)
-  english_to_dates <- scoreto::extract_english_to_dates(english_ranges)
-  from_dates <- scoreto::convert_english_dates_to_iso_8601(english_from_dates)
-  to_dates <- scoreto::convert_english_dates_to_iso_8601(english_to_dates)
-  course_names <- scoreto::extract_code_refinery_course_names(lines)
-  course_urls <- scoreto::extract_code_refinery_course_urls(lines)
+  english_date_ranges <- t$Date
+  from_dates <- scoreto::convert_english_dates_to_iso_8601(
+    scoreto::extract_english_from_dates(english_date_ranges)
+  )
+  to_dates <- scoreto::convert_english_dates_to_iso_8601(
+    scoreto::extract_english_to_dates(english_date_ranges)
+  )
+  testthat::expect_true(all(scoreto::are_correctly_formatted_dates(from_dates)))
+  testthat::expect_true(all(scoreto::are_correctly_formatted_dates(to_dates)))
 
-  testthat::expect_equal(length(from_dates), length(to_dates))
-  testthat::expect_equal(length(from_dates), length(to_dates))
-  testthat::expect_equal(length(from_dates), length(course_names))
-  testthat::expect_equal(length(from_dates), length(course_urls))
+  # Courses without a link get the URL of the courses page
+  na_indices <- which(is.na(course_urls))
+  course_urls[na_indices] <- scoreto::get_code_refinery_courses_url()
 
   # Remove trailing slashes
   course_urls <- stringr::str_replace(course_urls, "/$", "")
 
-
   tibble::tibble(
     date_from = from_dates,
     date_to = to_dates,
-    course_name = course_names,
+    course_name = t$Workshop,
     course_url = course_urls,
     provider_courses_url = scoreto::get_code_refinery_courses_url(),
     provider_name = "Code Refinery"

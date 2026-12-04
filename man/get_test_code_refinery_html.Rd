@@ -10,7 +10,8 @@ get_test_code_refinery_html()
 HTML text
 }
 \description{
-Get testing HTML of the Code Refinery courses website
+The Code Refinery courses are listed on the NAISS upcoming courses page,
+hence this is a saved version of that page.
 }
 \seealso{
 use \link{get_code_refinery_html} to get HTML text read from the
