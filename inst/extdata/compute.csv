@@ -1,5 +1,5 @@
 hpc_cluster,hpc_cluster_url,compute_type,data_type,user_costs,accessible_for
-Alvis,https://www.c3se.chalmers.se/about/Alvis/,AI,Regular,Free,Swedish researchers
+Arrhenius HPC,https://user.naiss.se/arrhenius_hpc/quickstart/,General purpose,Regular,Free,Swedish researchers
 Bianca,https://docs.uppmax.uu.se/cluster_guides/bianca/,General purpose,Sensitive,Free,Swedish researchers
 Berzelius,https://www.nsc.liu.se/systems/berzelius/,General purpose,Regular,Free,Linköping researchers
 COSMOS,https://www.lunarc.lu.se/systems/cosmos/,General purpose,Regular,Free,Lund researchers
