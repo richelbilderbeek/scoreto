@@ -14,5 +14,7 @@ get_code_refinery_courses(html_text = scoreto::get_code_refinery_html())
 a table with all Code Refinery courses.
 }
 \description{
-Get the Code Refinery courses
+The Code Refinery courses are listed in the 'CodeRefinery' section
+of the NAISS upcoming courses page.
+Rows without a concrete date (e.g. 'Spring 2027') are skipped.
 }
