@@ -39,19 +39,3 @@ test_that("rows without a concrete date are skipped", {
   t <- get_code_refinery_courses(html_text = html_text)
   expect_equal(0, nrow(t))
 })
-
-# nolint start
-# Obsolete: the Code Refinery courses are no longer collected from
-# the CodeRefinery website, but from the NAISS upcoming courses page
-#
-# test_that("use on testing data, 2026-01-30", {
-#   t <- get_code_refinery_courses(html_text = readr::read_lines(get_scoreto_path("code_refinery_20260130.html"))) # nolint
-#   check_courses_table(t)
-#   expect_true(is_correctly_formatted_courses_table(t))
-# })
-#
-# test_that("use on testing data, 2026-02-28", {
-#   t <- get_code_refinery_courses(html_text = readr::read_lines(get_scoreto_path("code_refinery_20260228.html"))) # nolint
-#   expect_true(is_correctly_formatted_courses_table(t))
-# })
-# nolint end
