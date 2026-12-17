@@ -4,7 +4,12 @@
 \alias{check_providers_info_file}
 \title{Check the file to provide a table with all of the providers' information}
 \usage{
-check_providers_info_file()
+check_providers_info_file(
+  info_path = scoreto::get_scoreto_path("providers_info.csv")
+)
+}
+\arguments{
+\item{info_path}{path the providers info file}
 }
 \value{
 nothing, will \link{stop} if there is a problem with the file

@@ -1,9 +1,10 @@
 #' Check the file to provide a table with all of the providers' information
 #'
+#' @param info_path path the providers info file
 #' @return nothing, will \link{stop} if there is a problem with the file
 #' @export
-check_providers_info_file <- function() {
-  info_path <- scoreto::get_scoreto_path("providers_info.csv")
+check_providers_info_file <- function(info_path = scoreto::get_scoreto_path("providers_info.csv")) {
+  testthat::expect_true(file.exists(info_path))
 
   # 'read_lines' produces output. This is a known bug,
   # e.g. https://github.com/tidyverse/readr/issues/1501
@@ -14,7 +15,8 @@ check_providers_info_file <- function() {
   expected_n_cells <- n_cols * n_rows
   n_cells <- length(unlist(stringr::str_split(text, ",")))
   if (expected_n_cells != n_cells) {
-    for (row_index in seq_len(n_rows)) {
+
+    for (row_index in seq(2, length(text))) {
       n_cols_here <- length(stringr::str_split(text, ",")[[row_index]])
       if (n_cols_here != n_cols) {
         stop(
