@@ -3,6 +3,8 @@
 
 # `scoreto`
 
+![scoreto logo](logo.svg){ align=right width="139" }
+
 `scoreto` (rhymes on 'mosquito', not on 'didgeridoo') is an R package
 to get an overview of all resources relevant for SCoRe.
 

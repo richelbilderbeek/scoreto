@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Logo of the scoreto R package: a hexagon sticker, 43.9 x 50.8 mm -->
+<svg xmlns="http://www.w3.org/2000/svg" width="518.6" height="600" viewBox="0 0 518.6 600">
+  <title>scoreto</title>
+  <!-- Hexagon with border -->
+  <polygon points="259.3,6 513.4,153 513.4,447 259.3,594 5.2,447 5.2,153"
+           fill="#264653" stroke="#e9c46a" stroke-width="12" stroke-linejoin="round"/>
+
+  <!-- Training resources, collected in one overview -->
+  <!-- Cards of the resources, behind the overview -->
+  <rect x="175" y="160" width="190" height="230" rx="18" fill="#2a9d8f" transform="rotate(-10 270 275)"/>
+  <rect x="175" y="160" width="190" height="230" rx="18" fill="#e76f51" transform="rotate(8 270 275)"/>
+  <!-- The overview -->
+  <rect x="165" y="165" width="190" height="230" rx="18" fill="#ffffff"/>
+  <rect x="215" y="150" width="90" height="34" rx="10" fill="#e9c46a"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="190,230 200,240 218,222" fill="none" stroke="#2a9d8f" stroke-width="7"/>
+    <path d="M 235 231 H 325" stroke="#264653" stroke-width="10"/>
+    <polyline points="190,285 200,295 218,277" fill="none" stroke="#2a9d8f" stroke-width="7"/>
+    <path d="M 235 286 H 310" stroke="#264653" stroke-width="10"/>
+    <polyline points="190,340 200,350 218,332" fill="none" stroke="#2a9d8f" stroke-width="7"/>
+    <path d="M 235 341 H 320" stroke="#264653" stroke-width="10"/>
+  </g>
+  <!-- A graduation cap: the training -->
+  <g transform="translate(360 180) rotate(12)">
+    <path d="M -36 0 V 26 Q 0 45 36 26 V 0 Z" fill="#e9c46a"/>
+    <polygon points="0,-32 70,0 0,32 -70,0" fill="#e9c46a" stroke="#264653"
+             stroke-width="4" stroke-linejoin="round"/>
+    <polyline points="0,0 55,7 55,42" fill="none" stroke="#264653"
+              stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Name of the package -->
+  <text x="259.3" y="478" text-anchor="middle"
+        font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-weight="bold"
+        font-size="78" fill="#ffffff">scoreto</text>
+</svg>

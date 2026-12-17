@@ -1,4 +1,5 @@
-# `scoreto`
+<!-- markdownlint-disable-next-line MD013 MD033 -->
+# `scoreto` <img src="man/figures/logo.svg" align="right" height="139" alt="scoreto logo" />
 
 <!-- markdownlint-disable MD013 -->
 
