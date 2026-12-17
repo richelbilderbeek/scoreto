@@ -13,3 +13,7 @@
 ^scripts$
 
 ^CITATION\.cff$
+^docs$
+^zensical\.toml$
+^site$
+^wordlist\.dic$
