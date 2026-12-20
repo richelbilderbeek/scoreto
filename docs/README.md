@@ -34,5 +34,4 @@ Filename                                    |Descriptions
 
 ## Links
 
-- [Source code](https://github.com/richelbilderbeek/scoreto)
 - [Functions](functions.md)
