@@ -98,7 +98,7 @@ check_courses_table <- function(t) { # nolint indeed a long function name
       "'t' has malformed from dates. \n",
       "Row indices: ",
       paste(
-        which(!!scoreto::are_correctly_formatted_dates(t$date_from)),
+        which(!scoreto::are_correctly_formatted_dates(t$date_from)),
         collapse = " "
       ), "\n",
       "Malformed from dates: ",
@@ -118,7 +118,7 @@ check_courses_table <- function(t) { # nolint indeed a long function name
       "'t' has malformed to dates. \n",
       "Row indices: ",
       paste(
-        which(!!scoreto::are_correctly_formatted_dates(t$date_to)),
+        which(!scoreto::are_correctly_formatted_dates(t$date_to)),
         collapse = " "
       ), "\n",
       "Malformed to dates: ",
